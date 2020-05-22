@@ -96,7 +96,8 @@ Core Manikin Documentation
    1. [Traefik](https://docs.traefik.io/)
    2. [ldez/traefik-certs-dumper](https://github.com/ldez/traefik-certs-dumper/tree/master/docs)
 
-[]#optional-manikins-documentation()
+[](#optional-manikins-documentation)
+Optional Manikin Documentation
 1. Baby Buddy (not implemented yet)
 2. Calibre (not implemented yet)
 3. Drupal
