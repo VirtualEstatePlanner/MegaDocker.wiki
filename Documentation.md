@@ -40,9 +40,21 @@ We're only concerned with documenting a few things:
             2. `services > traefik > command > - '--entrypoints.plainhttp.address=:'`
             3. `services > traefik > command > - '--entrypoints.encryptedhttp.address=:'`
             4. `services > traefik > deploy > labels - 'traefik.http.services.traefik.loadbalancer.server.port='`
-
-2. [Alternative Manikin Configuration](https://github.com/VirtualEstatePlanner/MegaDocker/wiki/Documentation/Alternative-Manikin-Configuration)
-3. [Manikin Documentation](https://github.com/VirtualEstatePlanner/MegaDocker/wiki/Documentation/Manikin-Documentation)
+2. Using MEGADocker
+   1. Access application
+      1. [MEGADocker.net](https://www.megadocker.net)
+      2. [Download Desktop Application](https://github.com/VirtualEstatePlanner/MegaDocker/releases)
+      3. [Compile It Yourself](https://github.com/VirtualEstatePlanner/MegaDocker/)
+   2. Select your services from the list on the left
+   3. Fill in your settings in the list on the right.  When they are validated, the light at the right end of each row will turn green.  When all of your settings are validated, the green light at the top-right corner will turn green and the Download button at the bottom will activate.  Don't close this window unless you are certain your settings are correct.
+   4. Download your `.zip` file and unzip it in a location on a manager node where you want to store your data.
+   5. From the directory you unzipped, run `./launchstack.sh` to test your **Mob**.  If everything was configured correctly, your swarm will download the required docker images and create the services you chose.
+   6. You can use `docker service ls` to monitor the status of your **Mob**.  You will still be using a staging environment certificate from Let's Encrypt, so your services may require you to accept a certificate manually in your web browser. Once every service spins up correctly (and stays up), run `cat traefik/acme.json && ls -GRal traefik/ssl` to verify that you have successfully generated staging certificates and outputting them into discrete files.
+   7. Once you have verified that your Let's Encrypt staging certificates are there, we can set Traefik to generate trusted production certificates.  Run `./stopstack.sh`, and then edit your `.yml` file's entry for `services > traefik > command > - '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory'` to read as
+   `- '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-v02.api.letsencrypt.org/directory'
+`
+3. [Alternative Manikin Configuration](https://github.com/VirtualEstatePlanner/MegaDocker/wiki/Documentation/Alternative-Manikin-Configuration)
+4. [Manikin Documentation](https://github.com/VirtualEstatePlanner/MegaDocker/wiki/Documentation/Manikin-Documentation)
    1. [Core Manikin Documentation](https://github.com/VirtualEstatePlanner/MegaDocker/wiki/Documentation/Manikin-Documentation/Core-Manikin-Documentation)
       1. [OpenLDAP](https://www.openldap.org/doc/)
       2. [Traefik](https://docs.traefik.io/)
