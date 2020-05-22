@@ -13,9 +13,9 @@ We're only concerned with documenting a few things:
 
 1. [Configuring MEGADocker](#configuring-megadocker)
 2. [Using MEGADocker](#using-megadocker)
-3. [Alternative Manikin Configuration](#alternative-manikin-configuration 'Jump to this anchor')
-   1. [Core Manikins Alternative Configuration](#core-manikins-alternative-configuration 'Jump to this anchor')
-   2. [Optional Manikins Alternative Configuration](#optional-manikins-alternative-configuration 'Jump to this anchor')
+3. [Alternative Manikin Configuration](#alternative-manikin-configuration 'Jump to Alternative Manikin Configuration')
+   1. [Core Manikins Alternative Configuration](#core-manikins-alternative-configuration 'Jump to Core  Alternative Manikin Configuration')
+   2. [Optional Manikins Alternative Configuration](#optional-manikins-alternative-configuration 'Jump to Optional  Alternative Manikin Configuration')
 4. [External Documentation](#external-documentation)
    1. [Core Manikins Documentation](#core-manikins-documentation 'Jump to this anchor')
    2. [Optional Manikins Documentation](#optional-manikins-documentation 'Jump to this anchor')
@@ -57,16 +57,26 @@ We're only concerned with documenting a few things:
 [](#using-megadocker)
 ## Using MEGADocker
 
-Using MEGADocker
+### Launching MEGADocker
 1. Launch application
    1. [MEGADocker.net](https://www.megadocker.net)
    2. [Download Desktop Application](https://github.com/VirtualEstatePlanner/MegaDocker/releases)
    3. [Compile It Yourself](https://github.com/VirtualEstatePlanner/MegaDocker/)
-2. Select your services from the list on the left
+
+### Enabling Optional Services
+2. Select your optional services from the list on the left.  Grayed-out services are mandatory (core services) for MEGADocker to run.
+
+### Configuring Your Services
 3. Fill in your settings in the list on the right.  When they are validated, the light at the right end of each row will turn green.  When all of your settings are validated, the green light at the top-right corner will turn green and the Download button at the bottom will activate.  Don't close this window unless you are certain your settings are correct.
+
+### Downloading your Mob
 4. Download your `.zip` file and unzip it in a location on a manager node where you want to store your data.
+
+### Testing Your Mob
 5. From the directory you unzipped, run `./launchstack.sh` to test your **Mob**.  If everything was configured correctly, your swarm will download the required docker images and create the services you chose.
 6. You can use `docker service ls` to monitor the status of your **Mob**.  You will still be using a staging environment certificate from Let's Encrypt, so your services may require you to accept a certificate manually in your web browser. Once every service spins up correctly (and stays up), run `cat traefik/acme.json && ls -GRal traefik/ssl` to verify that you have successfully generated staging certificates and outputting them into discrete files.
+
+### Creating Live Production SSL Certificates from Let's Encrypt
 7. Once you have verified that your Let's Encrypt staging certificates are there, we can set Traefik to generate trusted production certificates.  Run `./stopstack.sh`, and then edit your `.yml` file's entry for `services > traefik > command > - '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory'` to read as
    `- '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-v02.api.letsencrypt.org/directory', the run `./launchstack.sh` to generate your trusted certificates.
 `
@@ -76,6 +86,11 @@ Using MEGADocker
 [](#alternative-manikin-configuration)
 ## Alternative Manikin Configuration
 
+[](#core-manikins-alternative-configuration)
+### Core Manikins Alternative Configuration
+
+[](#optional-manikins-alternative-configuration)
+### Optional Manikins Alternative Configuration
 
 [TOC](#table-of-contents 'Jump back to the Table of Contents')
 
@@ -83,7 +98,8 @@ Using MEGADocker
 ## External Documentation
 
 [](#core-manikins-documentation)
-Core Manikin Documentation
+### Core Manikins Documentation
+
 1. [Duplicati Manikin (Backups)]()
 2. Dynamic DNS
 3. GitLab (not implemented yet)
@@ -97,7 +113,8 @@ Core Manikin Documentation
    2. [ldez/traefik-certs-dumper](https://github.com/ldez/traefik-certs-dumper/tree/master/docs)
 
 [](#optional-manikins-documentation)
-Optional Manikin Documentation
+### Optional Manikins Documentation
+
 1. Baby Buddy (not implemented yet)
 2. Calibre (not implemented yet)
 3. Drupal
