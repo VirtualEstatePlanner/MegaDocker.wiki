@@ -11,14 +11,14 @@ We're only concerned with documenting a few things:
 [](#table-of-contents)
 ## Table of Contents
 
-1. [Configuring MEGADocker](#configuring-megadocker 'Configuring MEGADocker')
-2. [Using MEGADocker](#using-megadocker 'Using MEGADocker')
-3. [Alternative Manikin Configuration](#alternative-manikin-configuration 'Alternative Manikin Configuration')
-   1. [Core Manikins](#core-manikins-alternative-configuration 'Core Manikin Alternative Configuration')
-   2. [Optional Manikins](#optional-manikins-alternative-configuration 'Optional Manikin Alternative Configuration')
-4. [External Documentation](#external-documentation 'External Documentation')
-   1. [Core Manikins](#core-manikins-documentation 'Core Manikin Documentation')
-   2. [Optional Manikins](#optional-manikins-documentation 'Optional Manikin Documentation')
+1. [Configuring MEGADocker](#configuring-megadocker)
+2. [Using MEGADocker](#using-megadocker)
+3. [Alternative Manikin Configuration](#alternative-manikin-configuration 'Jump to this anchor')
+   1. [Core Manikins Alternative Configuration](#core-manikins-alternative-configuration 'Jump to this anchor')
+   2. [Optional Manikins Alternative Configuration](#optional-manikins-alternative-configuration 'Jump to this anchor')
+4. [External Documentation](#external-documentation)
+   1. [Core Manikins Documentation](#core-manikins-documentation 'Jump to this anchor')
+   2. [Optional Manikins Documentation](#optional-manikins-documentation 'Jump to this anchor')
 
 [](#configuring-megadocker)
 ## Configuring MEGADocker
