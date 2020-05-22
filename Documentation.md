@@ -78,8 +78,7 @@ We're only concerned with documenting a few things:
 
 ### Creating Live Production SSL Certificates from Let's Encrypt
 7. Once you have verified that your Let's Encrypt staging certificates are there, we can set Traefik to generate trusted production certificates.  Run `./stopstack.sh`, and then edit your `.yml` file's entry for `services > traefik > command > - '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory'` to read as
-   `- '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-v02.api.letsencrypt.org/directory', the run `./launchstack.sh` to generate your trusted certificates.
-`
+   `- '--certificatesresolvers.cloudflarecerts.acme.caserver=https://acme-v02.api.letsencrypt.org/directory'`, then run `./launchstack.sh` to generate your trusted certificates.`
 
 [TOC](#table-of-contents 'Jump back to the Table of Contents')
 
